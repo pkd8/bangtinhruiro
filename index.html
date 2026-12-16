@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bangtinhruiropkd8</title>
+<meta name="claude:search" content="Máy tính tỉ lệ ký quỹ cho tài khoản giao dịch hàng hóa phái sinh. Người dùng nhập vốn, các vị thế mua bán và giá thị trường để xem lãi lỗ, tỉ lệ ký quỹ, mức cảnh báo và giá chạm ngưỡng cắt lỗ. Có thêm phần tính giá bình quân khi vào lệnh nhiều lần và bảng mức ký quỹ 45 mã hàng hóa. Giao diện thang đo ngang kiểu đồng hồ đo, tối ưu cho điện thoại.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1f2023);--ink:light-dark(#111,#f1f1f2);--mut:light-dark(#5d6168,#a3a7ae);--line:light-dark(#d4d6da,#33353a);--acc:#ff4f00;--in:light-dark(#f6f6f7,#28292d);
+--ok:light-dark(#c6efce,#1f4d2b);--okt:light-dark(#006100,#9be3ad);--cam:#ffc000;--do:#ff0000;--chay:#262626}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+input,select,button{font:inherit;color:inherit}
+input,select{width:100%;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--in);font-variant-numeric:tabular-nums}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 14px;font-weight:600;cursor:pointer}
+label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.num{font-variant-numeric:tabular-nums}
+.pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:#111;color:#fff;padding:18px 0 0}
+header h1{margin:0;font-size:clamp(28px,6vw,40px);line-height:1.05;font-weight:800}
+header h1 i{font-style:normal;color:var(--acc)}
+header p{margin:6px 0 14px;color:#b9bcc2;font-size:13px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#cfd1d5;text-decoration:none;font-weight:700;font-size:14px;padding:12px 14px;border-bottom:3px solid transparent}
+nav a[aria-current]{color:#fff;border-color:var(--acc)}
+</style>
+<header><div class="wrap">
+<p style="margin:0 0 4px;color:#b9bcc2;font-weight:700">bangtinhruiropkd8</p>
+<h1>Máy tính <i>ký quỹ</i></h1>
+<p id="meta">Mức ký quỹ MXV áp dụng từ phiên 15/12/2026 · Số liệu bạn nhập chỉ lưu trên máy này</p>
+<nav><a href="#ty-le">Tỉ lệ ký quỹ</a><a href="#binh-quan">Bình quân giá</a><a href="#bang-ky-quy">Bảng ký quỹ MXV</a></nav>
+</div></header>
+
+<style>
+main.wrap{padding-top:16px;padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 12px;font-size:17px;font-weight:800}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;border-radius:0;background:var(--in);white-space:nowrap;padding:0 8px;font-size:15px}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+.seg[data-k=dir] button[aria-pressed=true][data-v="Mua"]{background:#127a3a}
+.seg[data-k=dir] button[aria-pressed=true][data-v="Bán"]{background:#c2261b}
+details summary{cursor:pointer;font-weight:700;font-size:14px;min-height:44px;display:flex;align-items:center}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.view[hidden]{display:none}
+</style>
+<main class="wrap">
+
+<section class="card" id="acc">
+<h2>Tài khoản</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))">
+<label>Vốn tài khoản (VND)<input id="von" inputmode="numeric" autocomplete="off"></label>
+<div><label style="margin-bottom:4px">Loại tài khoản</label><div class="seg" data-k="loai"><button data-v="Cá nhân">Cá nhân</button><button data-v="Doanh nghiệp">Doanh nghiệp</button></div></div>
+</div>
+<details><summary>Ngưỡng cảnh báo của phòng</summary>
+<div class="grid">
+<label>Cảnh báo CAM khi dưới (%)<input data-t="0" inputmode="decimal"></label>
+<label>Cảnh báo ĐỎ khi dưới (%)<input data-t="1" inputmode="decimal"></label>
+<label>Cháy TK (bị cắt) khi dưới (%)<input data-t="2" inputmode="decimal"></label>
+</div></details>
+</section>
+
+<style>
+.gauge{padding:18px 0 4px}
+.read{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px}
+.big{font-size:clamp(40px,11vw,64px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.st{display:inline-block;font-weight:800;font-size:15px;padding:6px 12px;border-radius:8px}
+.s-ok{background:var(--ok);color:var(--okt)}.s-cam{background:var(--cam);color:#000}.s-do{background:var(--do);color:#fff}.s-chay{background:var(--chay);color:#fff}.s-none{background:var(--in);color:var(--mut)}
+.scale{position:relative;height:18px;border-radius:9px;margin:22px 0 30px;display:flex;overflow:visible}
+.scale b{height:100%}
+.scale b:first-child{border-radius:9px 0 0 9px}.scale b:last-of-type{border-radius:0 9px 9px 0}
+.needle{position:absolute;top:-10px;max-width:4px;width:4px;height:38px;background:var(--ink);border-radius:2px;transform:translateX(-2px);transition:left .3s}
+.tick{position:absolute;top:24px;font-size:12px;font-weight:600;color:var(--mut);transform:translateX(-50%)}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin:0;font-size:15px}
+.kv dt{color:var(--mut)}.kv dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.neg{color:#d92d20}.pos{color:#138a43}
+</style>
+<div class="view" id="v-ty-le">
+<section class="card">
+<div class="row"><h2 style="margin:0">Tỉ lệ ký quỹ</h2><span class="st s-none" id="st1">Chưa có vị thế</span></div>
+<div class="gauge">
+<div class="read"><span class="big" id="ratio1">–</span><span class="note" style="margin:0">Tài sản ký quỹ ròng ÷ Ký quỹ yêu cầu</span></div>
+<div class="scale" id="sc1"></div>
+</div>
+<dl class="kv">
+<dt>Vốn tài khoản</dt><dd id="r-von"></dd>
+<dt>Tổng lãi/lỗ tạm tính</dt><dd id="r-pl"></dd>
+<dt>Tài sản ký quỹ ròng</dt><dd id="r-ts"></dd>
+<dt>Tổng ký quỹ yêu cầu</dt><dd id="r-kq"></dd>
+<dt>Tiền cần nộp để về ngưỡng cam</dt><dd id="r-nop"></dd>
+<dt>Lỗ thêm tối đa trước khi chạm ngưỡng cam</dt><dd id="r-cam"></dd>
+<dt>Lỗ thêm tối đa trước khi chạm ngưỡng đỏ</dt><dd id="r-do"></dd>
+</dl>
+</section>
+
+<style>
+.pos-card{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--card)}
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ph b{font-size:15px}.ph span{flex:1;color:var(--mut);font-size:13px}
+.ph button{min-height:36px;font-size:13px;color:#d92d20}
+.out{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.warn{color:#d92d20;font-weight:700;font-size:13px}
+</style>
+<section>
+<div class="row" style="margin-bottom:10px"><h2 style="margin:0;font-size:17px">Vị thế đang mở</h2><span class="note" id="sample1" style="margin:0"></span></div>
+<div id="plist"></div>
+<div class="row"><button id="add">+ Thêm vị thế</button><button id="clr1">Xóa hết vị thế</button></div>
+<p class="note">Giá chạm ngưỡng tính riêng cho từng vị thế, các vị thế khác giữ nguyên giá hiện tại. Giá có số lẻ gõ dấu phẩy, ví dụ 42,7.</p>
+</section>
+</div>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--mut);font-weight:700}
+th:first-child,td:first-child{text-align:left}
+.ent{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,.7fr) 44px;gap:8px;align-items:center;margin-bottom:8px}
+.ent b{color:var(--mut);font-size:13px}
+.ent button{padding:0;color:#d92d20}
+td .st{font-size:12px;padding:3px 8px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mut);font-size:12px;font-weight:600}.stack td:empty{display:none}}
+</style>
+<div class="view" id="v-binh-quan" hidden>
+<section class="card">
+<h2>Một mã, vào lệnh nhiều lần</h2>
+<div class="grid">
+<label>Mã HĐ<select id="bq-ma"></select></label>
+<div><label style="margin-bottom:4px">Chiều</label><div class="seg" data-k="dir" id="bq-dir"><button data-v="Mua">Mua</button><button data-v="Bán">Bán</button></div></div>
+<label>Giá thị trường<input id="bq-g" inputmode="decimal" autocomplete="off"></label>
+</div>
+<p class="note" id="bq-info"></p>
+</section>
+<section class="card">
+<div class="row" style="margin-bottom:10px"><h2 style="margin:0">Các lần vào lệnh</h2><span class="note" id="sample2" style="margin:0"></span></div>
+<div class="ent" style="margin-bottom:4px"><span></span><label>Giá vào</label><label>Số lot</label><span></span></div>
+<div id="elist"></div>
+<div class="row"><button id="add2">+ Thêm lần vào</button><button id="clr2">Xóa hết</button></div>
+</section>
+<section class="card">
+<div class="row"><h2 style="margin:0">Kết quả toàn bộ vị thế</h2><span class="st s-none" id="st2">Chưa có vị thế</span></div>
+<div class="gauge">
+<div class="read"><span class="big" id="ratio2">–</span><span class="note" style="margin:0" id="bq-avg"></span></div>
+<div class="scale" id="sc2"></div>
+</div>
+<dl class="kv" id="bq-kv"></dl>
+</section>
+<section class="card">
+<h2>Sau mỗi lần vào lệnh</h2>
+<table class="stack"><thead><tr><th>Lần</th><th>Tổng lot</th><th>Giá BQ</th><th>KQ yêu cầu</th><th>Lãi/lỗ tại giá TT</th><th>Tỉ lệ</th><th>Cảnh báo</th></tr></thead><tbody id="cum"></tbody></table>
+</section>
+</div>
+
+<div class="view" id="v-bang-ky-quy" hidden>
+<section class="card">
+<h2>Tỷ giá quy đổi</h2>
+<div class="grid">
+<label>USD (VND)<input data-fx="USD" inputmode="numeric"></label>
+<label>JPY (VND)<input data-fx="JPY" inputmode="numeric"></label>
+<label>MYR (VND)<input data-fx="MYR" inputmode="numeric"></label>
+</div>
+<p class="note">Tỷ giá dùng để quy đổi lãi/lỗ. Mức ký quỹ VND theo quyết định MXV, không đổi theo ô này. <button id="fx0" style="min-height:36px;font-size:13px">Về tỷ giá gốc</button></p>
+</section>
+<section class="card">
+<div class="row" style="margin-bottom:10px"><h2 style="margin:0">45 mã hàng hóa</h2><input id="q" placeholder="Tìm mã hoặc tên hàng" style="max-width:280px"></div>
+<table class="stack"><thead><tr><th>Mã</th><th>Tên hàng hóa</th><th>Sở</th><th>Đơn vị giá</th><th>KQ cá nhân / lot</th><th>KQ doanh nghiệp / lot</th><th>Lãi/lỗ 1 đơn vị giá</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="note">Ký quỹ cá nhân = 120% ký quỹ ban đầu quy đổi VND; doanh nghiệp = 100%. Nguồn: dautuhanghoa.vn/ky-quy-giao-dich.</p>
+</section>
+</div>
+
+<details class="card"><summary>Công thức tính</summary>
+<ul style="margin:0;padding-left:18px;font-size:14px">
+<li>Lãi/lỗ (VND) = (Giá thị trường − Giá vào) × Số lot × Lãi/lỗ 1 đơn vị giá × Tỷ giá. Lệnh Bán đổi dấu.</li>
+<li>Ví dụ Robusta (LRC, USD/tấn, 10 tấn/lot): Mua 2 lot giá 4.200, thị trường 4.050 → (4.050 − 4.200) × 2 × 10 × 26.080 = −78.240.000 đ.</li>
+<li>Arabica (KCE) nhập giá theo cent/lb: 1 cent = 375 USD/lot. Ngô, đậu tương nhập cent/bu: 1 cent = 50 USD/lot.</li>
+<li>Tài sản ký quỹ ròng = Vốn + Lãi/lỗ tạm tính. Tỉ lệ ký quỹ = Tài sản ký quỹ ròng ÷ Ký quỹ yêu cầu.</li>
+<li>Giá bình quân = Σ(Giá vào × lot) ÷ Σ lot. Giá chạm ngưỡng = Giá ± (Ngưỡng × KQ yêu cầu − Tài sản ròng) ÷ (Số lot × hệ số × tỷ giá).</li>
+<li>Tham khảo ngưỡng xử lý của MXV: dưới 100% phải nộp bổ sung, dưới 70% hủy lệnh chờ, dưới 40% tất toán.</li>
+<li>Vị thế liên kỳ hạn (spread) có mức ký quỹ riêng, thấp hơn; máy tính đang tính theo hợp đồng đơn lẻ.</li>
+</ul></details>
+<p class="note">Công cụ tham khảo. Số liệu ký quỹ và tất toán chính thức theo thông báo của MXV và đơn vị thành viên.</p>
+</main>
+
+<script>
+{
+const D=[["Nông sản","Dầu Đậu Tương","ZLE","CBOT",2310,"USD",72293760,"cent/lb",600],["Nông sản","Dầu Đậu Tương Micro","MZL","CBOT",231,"USD",7229376,"cent/lb",60],["Nông sản","Đậu Tương","ZSE","CBOT",2830,"USD",88567680,"cent/bu",50],["Nông sản","Đậu Tương Mini","XB","CBOT",566,"USD",17713536,"cent/bu",10],["Nông sản","Đậu Tương Micro","MZS","CBOT",307,"USD",9607872,"cent/bu",5],["Nông sản","Gạo Thô","ZRE","CBOT",1733,"USD",54235968,"USD/cwt",2000],["Nông sản","Khô Đậu Tương","ZME","CBOT",1705,"USD",53359680,"USD/tấn thiếu",100],["Nông sản","Khô Đậu Tương Micro","MZM","CBOT",171,"USD",5351616,"USD/tấn thiếu",10],["Nông sản","Lúa Mỳ","ZWA","CBOT",2255,"USD",70572480,"cent/bu",50],["Nông sản","Lúa Mỳ Mini","XW","CBOT",451,"USD",14114496,"cent/bu",10],["Nông sản","Lúa Mỳ Micro","MZW","CBOT",226,"USD",7072896,"cent/bu",5],["Nông sản","Lúa mỳ Kansas","KWE","CBOT",2200,"USD",68851200,"cent/bu",50],["Nông sản","Ngô","ZCE","CBOT",1210,"USD",37868160,"cent/bu",50],["Nông sản","Ngô Mini","XC","CBOT",242,"USD",7573632,"cent/bu",10],["Nông sản","Ngô Micro","MZC","CBOT",121,"USD",3786816,"cent/bu",5],["Kim loại","Bạc","SIE","COMEX",19464,"USD",609145344,"USD/oz",5000],["Kim loại","Bạc mini","MQI","COMEX",9771,"USD",305793216,"USD/oz",2500],["Kim loại","Bạc micro","SIL","COMEX",3893,"USD",121835328,"USD/oz",1000],["Kim loại","Bạch kim","PLE","NYMEX",5668,"USD",177385728,"USD/oz",50],["Kim loại","Đồng","CPE","COMEX",12650,"USD",395894400,"USD/lb",25000],["Kim loại","Đồng mini","MQC","COMEX",6325,"USD",197947200,"USD/lb",12500],["Kim loại","Đồng micro","MHG","COMEX",1265,"USD",39589440,"USD/lb",2500],["Kim loại","Quặng sắt","FEF","SGX",836,"USD",26163456,"USD/tấn",100],["Kim loại","Nhôm COMEX","ALI","COMEX",5500,"USD",172128000,"USD/tấn",25],["Kim loại","Đồng LME","LDKZ/CAD","LME",23600,"USD",738585600,"USD/tấn",25],["Kim loại","Nhôm LME","LALZ/AHD","LME",4700,"USD",147091200,"USD/tấn",25],["Kim loại","Chì LME","LEDZ/PBD","LME",3000,"USD",93888000,"USD/tấn",25],["Kim loại","Thiếc LME","LTIZ/SND","LME",31470,"USD",984885120,"USD/tấn",5],["Kim loại","Kẽm LME","LZHD/ZDS","LME",7925,"USD",248020800,"USD/tấn",25],["Kim loại","Niken LME","LNIZ/NID","LME",10020,"USD",313585920,"USD/tấn",6],["Kim loại","Thép thanh vằn LME","SSR","LME",360,"USD",11266560,"USD/tấn",10],["Kim loại","Thép phế liệu LME","SSC","LME",260,"USD",8136960,"USD/tấn",10],["Kim loại","Thép cuộn cán nóng LME","LHC","LME",230,"USD",7198080,"",null],["Kim loại","Bạc Nano ACM","SI5CO","ACM",300,"USD",9388800,"USD/oz",100],["Kim loại","Bạch kim Nano ACM","PL1NY","ACM",522,"USD",16336512,"USD/oz",5],["Kim loại","Đồng Nano ACM","CP2CO","ACM",307,"USD",9607872,"USD/lb",1000],["Nguyên liệu CN","Bông Sợi","CTE","ICE US",2063,"USD",64563648,"cent/lb",500],["Nguyên liệu CN","Ca cao","CCE","ICE US",5885,"USD",184176960,"USD/tấn",10],["Nguyên liệu CN","Cao su RSS3","TRU","OSE",128500,"JPY",25134600,"JPY/kg",5000],["Nguyên liệu CN","Cao su TSR 20","ZFT","SGX",1012,"USD",31671552,"cent/kg",50],["Nguyên liệu CN","Cà phê Arabica","KCE","ICE US",12387,"USD",387663552,"cent/lb",375],["Nguyên liệu CN","Cà phê Robusta","LRC","ICE EU",3410,"USD",106719360,"USD/tấn",10],["Nguyên liệu CN","Dầu cọ thô","MPO","BMDX",8000,"MYR",59424000,"MYR/tấn",25],["Nguyên liệu CN","Đường 11","SBE","ICE US",1306,"USD",40872576,"cent/lb",1120],["Nguyên liệu CN","Đường Trắng","QW","ICE EU",2053,"USD",64250688,"USD/tấn",50]];
+const FX0={USD:'26.080',JPY:'163',MYR:'6.190'};
+const EX={von:'100.000.000',loai:'Cá nhân',t:['80','60','50'],fx:{...FX0},pos:[{ma:'SI5CO',dir:'Mua',lot:'2',f:'42,7',g:'41'}],bq:{ma:'LRC',dir:'Mua',g:'4.050',e:[{p:'4.300',l:'1'},{p:'4.200',l:'1'},{p:'4.100',l:'2'}]},ex1:true,ex2:true};
+const KEY='may-tinh-ky-quy-v1';
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.pos)S=JSON.parse(JSON.stringify(EX));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=s=>{if(s==null)return NaN;s=String(s).replace(/\s/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return s===''||s==='-'?NaN:Number(s)};
+const vnd=x=>isFinite(x)?Math.round(x).toLocaleString('vi-VN')+' đ':'–';
+const pr=x=>{if(!isFinite(x))return '–';const a=Math.abs(x);return x.toLocaleString('vi-VN',{maximumFractionDigits:a<10?4:a<1000?2:1})};
+const pct=x=>isFinite(x)?(x*100).toLocaleString('vi-VN',{maximumFractionDigits:1})+'%':'–';
+const sg=(el,x)=>{el.textContent=vnd(x);el.className=x<0?'neg':x>0?'pos':''};
+const spec=ma=>D.find(d=>d[2]===ma);
+const T=()=>S.t.map(v=>num(v)/100);
+const fxOf=d=>num(S.fx[d[5]]);
+const kqLot=d=>S.loai==='Doanh nghiệp'?Math.round(d[6]/1.2):d[6];
+const stat=r=>{const t=T();if(!isFinite(r))return['Chưa có vị thế','s-none'];return r>=t[0]?['An toàn','s-ok']:r>=t[1]?['Cảnh báo CAM','s-cam']:r>=t[2]?['Cảnh báo ĐỎ','s-do']:['CHÁY – bị cắt','s-chay']};
+const setSt=(el,r)=>{const[a,b]=stat(r);el.textContent=a;el.className='st '+b};
+const opts=sel=>{let g='',h='';for(const d of D){if(d[0]!==g){if(g)h+='</optgroup>';g=d[0];h+=`<optgroup label="${esc(g)}">`}h+=`<option value="${esc(d[2])}"${d[2]===sel?' selected':''}>${esc(d[2])} – ${esc(d[1])}</option>`}return h+'</optgroup>'};
+const scale=(el,r)=>{const t=T(),M=2,p=v=>Math.max(0,Math.min(v,M))/M*100;
+el.innerHTML=`<b style="width:${p(t[2])}%;background:var(--chay)"></b><b style="width:${p(t[1])-p(t[2])}%;background:var(--do)"></b><b style="width:${p(t[0])-p(t[1])}%;background:var(--cam)"></b><b style="flex:1;background:#2fa65a"></b>`+
+[t[2],t[0],1,2].map(v=>`<span class="tick" style="left:${p(v)}%${v>=M?';transform:translateX(-100%)':''}">${Math.round(v*100)}%</span>`).join('')+(isFinite(r)?`<i class="needle" style="left:${p(r)}%"></i>`:'')};
+
+/* tài khoản */
+const von=$('von');von.value=S.von;
+von.addEventListener('input',()=>{S.von=von.value;calc()});
+von.addEventListener('blur',()=>{const v=num(von.value);if(isFinite(v)){von.value=Math.round(v).toLocaleString('vi-VN');S.von=von.value;save()}});
+document.querySelectorAll('[data-t]').forEach(i=>{i.value=S.t[i.dataset.t];i.addEventListener('input',()=>{S.t[i.dataset.t]=i.value;calc()})});
+document.querySelectorAll('[data-fx]').forEach(i=>{i.value=S.fx[i.dataset.fx];i.addEventListener('input',()=>{S.fx[i.dataset.fx]=i.value;calc()})});
+$('fx0').onclick=()=>{S.fx={...FX0};document.querySelectorAll('[data-fx]').forEach(i=>i.value=S.fx[i.dataset.fx]);calc()};
+const segSet=(seg,v)=>seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+const loai=document.querySelector('.seg[data-k=loai]');segSet(loai,S.loai);
+loai.onclick=e=>{const b=e.target.closest('button');if(!b)return;S.loai=b.dataset.v;segSet(loai,S.loai);calc()};
+
+/* vị thế */
+const pl=$('plist');
+const drawPos=()=>{pl.innerHTML=S.pos.map((p,i)=>`<div class="pos-card" data-i="${i}">
+<div class="ph"><b>Vị thế ${i+1}</b><span data-o="nm"></span><button data-a="del">Xóa</button></div>
+<div class="grid">
+<label>Mã HĐ<select data-k="ma"><option value="">Chọn mã</option>${opts(p.ma)}</select></label>
+<div><label style="margin-bottom:4px">Mua / Bán</label><div class="seg" data-k="dir"><button data-v="Mua" aria-pressed="${p.dir==='Mua'}">Mua</button><button data-v="Bán" aria-pressed="${p.dir==='Bán'}">Bán</button></div></div>
+<label>Số lot<input data-k="lot" inputmode="decimal" value="${esc(p.lot)}" autocomplete="off"></label>
+<label>Giá vào<input data-k="f" inputmode="decimal" value="${esc(p.f)}" autocomplete="off"></label>
+<label>Giá thị trường<input data-k="g" inputmode="decimal" value="${esc(p.g)}" autocomplete="off"></label>
+</div>
+<dl class="kv out"><dt>Lãi/lỗ tạm tính</dt><dd data-o="pl"></dd><dt>Ký quỹ yêu cầu</dt><dd data-o="kq"></dd><dt>Giá chạm ngưỡng CAM</dt><dd data-o="c0"></dd><dt>Giá chạm ngưỡng ĐỎ</dt><dd data-o="c1"></dd><dt>Giá CHÁY TK</dt><dd data-o="c2"></dd></dl>
+</div>`).join('');calc()};
+pl.addEventListener('input',e=>{const c=e.target.closest('[data-i]'),k=e.target.dataset.k;if(!c||!k)return;S.pos[c.dataset.i][k]=e.target.value;S.ex1=false;calc()});
+pl.addEventListener('click',e=>{const c=e.target.closest('[data-i]'),b=e.target.closest('button');if(!c||!b)return;const i=+c.dataset.i;
+if(b.dataset.a==='del'){S.pos.splice(i,1);drawPos();return}
+if(b.dataset.v){S.pos[i].dir=b.dataset.v;segSet(b.parentNode,b.dataset.v);S.ex1=false;calc()}});
+$('add').onclick=()=>{S.pos.push({ma:'LRC',dir:'Mua',lot:'',f:'',g:''});drawPos();pl.lastElementChild.querySelector('[data-k=lot]').focus()};
+$('clr1').onclick=()=>{S.pos=[{ma:'',dir:'Mua',lot:'',f:'',g:''}];S.ex1=false;drawPos()};
+
+/* bình quân */
+const bqMa=$('bq-ma'),bqDir=$('bq-dir'),bqG=$('bq-g'),el=$('elist');
+bqMa.innerHTML=opts(S.bq.ma);segSet(bqDir,S.bq.dir);bqG.value=S.bq.g;
+bqMa.onchange=()=>{S.bq.ma=bqMa.value;S.ex2=false;calc()};
+bqDir.onclick=e=>{const b=e.target.closest('button');if(!b)return;S.bq.dir=b.dataset.v;segSet(bqDir,b.dataset.v);S.ex2=false;calc()};
+bqG.oninput=()=>{S.bq.g=bqG.value;S.ex2=false;calc()};
+const drawEnt=()=>{el.innerHTML=S.bq.e.map((x,i)=>`<div class="ent" data-i="${i}"><b>${i+1}</b><input data-k="p" inputmode="decimal" value="${esc(x.p)}" aria-label="Giá vào lần ${i+1}" autocomplete="off"><input data-k="l" inputmode="decimal" value="${esc(x.l)}" aria-label="Số lot lần ${i+1}" autocomplete="off"><button data-a="del" aria-label="Xóa lần ${i+1}">✕</button></div>`).join('');calc()};
+el.addEventListener('input',e=>{const c=e.target.closest('[data-i]');if(!c)return;S.bq.e[c.dataset.i][e.target.dataset.k]=e.target.value;S.ex2=false;calc()});
+el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.bq.e.splice(+b.closest('[data-i]').dataset.i,1);drawEnt()});
+$('add2').onclick=()=>{S.bq.e.push({p:'',l:''});drawEnt();el.lastElementChild.querySelector('input').focus()};
+$('clr2').onclick=()=>{S.bq.e=[{p:'',l:''}];S.ex2=false;drawEnt()};
+
+/* bảng */
+const tb=$('tb'),q=$('q');
+const drawTb=()=>{const f=q.value.trim().toLowerCase();tb.innerHTML=D.filter(d=>!f||(d[2]+' '+d[1]).toLowerCase().includes(f)).map(d=>`<tr><td><b>${esc(d[2])}</b></td><td>${esc(d[1])}</td><td>${esc(d[3])}</td><td>${esc(d[7]||'–')}</td><td>${vnd(d[6])}</td><td>${vnd(Math.round(d[6]/1.2))}</td><td>${d[8]==null?'<span class="warn">Chưa có đặc tả</span>':d[8].toLocaleString('vi-VN')+' '+esc(d[5])}</td></tr>`).join('')};
+q.oninput=drawTb;
+
+function calc(){
+const t=T(),V0=num(S.von),V=isFinite(V0)?V0:0;
+/* tab 1 */
+let rows=[],sPL=0,sKQ=0;
+pl.querySelectorAll('[data-i]').forEach(c=>{const p=S.pos[c.dataset.i],d=spec(p.ma),o=k=>c.querySelector(`[data-o=${k}]`);
+const lot=num(p.lot),f=num(p.f),g=num(p.g),dir=p.dir==='Bán'?-1:1;
+o('nm').textContent=d?`${d[1]} · ${d[7]||'chưa có đơn vị'}`:(p.ma?'Sai mã':'');
+let r={c,o,ok:false};
+if(d){const kq=isFinite(lot)?lot*kqLot(d):NaN;r.kq=kq;if(isFinite(kq))sKQ+=kq;o('kq').textContent=vnd(kq);
+ if(d[8]==null){o('pl').innerHTML='<span class="warn">Thiếu đặc tả</span>'}
+ else if([lot,f,g].every(isFinite)){const k=d[8]*fxOf(d),v=dir*(g-f)*lot*k;sPL+=v;sg(o('pl'),v);Object.assign(r,{ok:true,g,dir,lot,k})}
+ else{o('pl').textContent='–';o('pl').className=''}}
+else{['pl','kq'].forEach(k=>{o(k).textContent='–'})}
+rows.push(r)});
+const ts=(isFinite(V)?V:0)+sPL,ratio=sKQ>0?ts/sKQ:NaN;
+for(const r of rows)[0,1,2].forEach(j=>{r.o('c'+j).textContent=r.ok&&sKQ>0?pr(Math.max(0,r.g+r.dir*(t[j]*sKQ-ts)/(r.lot*r.k))):'–'});
+$('ratio1').textContent=pct(ratio);setSt($('st1'),ratio);scale($('sc1'),ratio);
+$('r-von').textContent=vnd(V);sg($('r-pl'),sPL);$('r-ts').textContent=vnd(ts);$('r-kq').textContent=vnd(sKQ);
+$('r-nop').textContent=vnd(Math.max(0,sKQ*t[0]-ts));$('r-cam').textContent=vnd(Math.max(0,ts-sKQ*t[0]));$('r-do').textContent=vnd(Math.max(0,ts-sKQ*t[1]));
+$('sample1').textContent=S.ex1?'Số đang hiện là ví dụ':'';
+/* tab 2 */
+const d=spec(S.bq.ma),g=num(S.bq.g),dir=S.bq.dir==='Bán'?-1:1;
+$('bq-info').textContent=d?`${d[1]} · Đơn vị giá ${d[7]||'–'} · 1 đơn vị giá = ${d[8]==null?'chưa có đặc tả':d[8].toLocaleString('vi-VN')+' '+d[5]}/lot · Ký quỹ ${S.loai.toLowerCase()} ${vnd(kqLot(d))}/lot`:'';
+let L=0,PL=0,h='',avg=NaN,KQ=0;const k=d&&d[8]!=null?d[8]*fxOf(d):NaN;
+S.bq.e.forEach((x,i)=>{const p=num(x.p),l=num(x.l);if(!isFinite(p)||!isFinite(l))return;L+=l;PL+=p*l;avg=PL/L;KQ=L*(d?kqLot(d):NaN);
+ const v=isFinite(g)&&isFinite(k)?dir*(g-avg)*L*k:NaN,r=KQ>0&&isFinite(v)?(V+v)/KQ:NaN,[a,b]=stat(r);
+ h+=`<tr><td>Lần ${i+1}</td><td>${L.toLocaleString('vi-VN')}</td><td>${pr(avg)}</td><td>${vnd(KQ)}</td><td class="${v<0?'neg':v>0?'pos':''}">${vnd(v)}</td><td>${pct(r)}</td><td>${isFinite(r)?`<span class="st ${b}">${a}</span>`:''}</td></tr>`});
+$('cum').innerHTML=h||'<tr><td colspan="7">Nhập giá vào và số lot</td></tr>';
+const v2=L>0&&isFinite(g)&&isFinite(k)?dir*(g-avg)*L*k:NaN,ts2=V+(isFinite(v2)?v2:0),r2=KQ>0&&isFinite(v2)?ts2/KQ:NaN;
+const at=j=>L>0&&isFinite(k)&&KQ>0?pr(Math.max(0,avg+dir*(KQ*t[j]-V)/(L*k))):'–';
+$('ratio2').textContent=pct(r2);setSt($('st2'),r2);scale($('sc2'),r2);
+$('bq-avg').textContent=L>0?`Giá bình quân ${pr(avg)} · ${L.toLocaleString('vi-VN')} lot`:'';
+$('bq-kv').innerHTML=`<dt>Tổng ký quỹ yêu cầu</dt><dd>${vnd(KQ)}</dd><dt>Lãi/lỗ tạm tính</dt><dd class="${v2<0?'neg':v2>0?'pos':''}">${vnd(v2)}</dd><dt>Tài sản ký quỹ ròng</dt><dd>${vnd(ts2)}</dd><dt>Giá thị trường chạm ngưỡng CAM</dt><dd>${at(0)}</dd><dt>Giá thị trường chạm ngưỡng ĐỎ</dt><dd>${at(1)}</dd><dt>Giá CHÁY TK</dt><dd>${at(2)}</dd><dt>Tiền cần nộp để về ngưỡng cam</dt><dd>${vnd(Math.max(0,KQ*t[0]-ts2))}</dd>`;
+$('sample2').textContent=S.ex2?'Số đang hiện là ví dụ':'';
+save()}
+
+/* điều hướng */
+const views=['ty-le','binh-quan','bang-ky-quy'];
+const route=()=>{const h=location.hash.slice(1),v=views.includes(h)?h:'ty-le';
+views.forEach(x=>$('v-'+x).hidden=x!==v);
+document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+$('acc').hidden=v==='bang-ky-quy'};
+addEventListener('hashchange',route);
+drawTb();drawEnt();drawPos();route();
+}
+</script>
+</body>
+</html>
